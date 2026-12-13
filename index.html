@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda de Ropa — Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tienda de Ropa</h1>
+    <div class="controls">
+      <input type="text" id="buscador" placeholder="Buscar prenda, venta o empleado..." />
+      <button type="button" class="btn-vista active" data-vista="todas">Todo</button>
+      <button type="button" class="btn-vista" data-vista="ventas">Ventas</button>
+      <button type="button" class="btn-vista" data-vista="inventario">Inventario</button>
+      <button type="button" class="btn-vista" data-vista="empleados">Empleados</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-bar">
+      <span id="mensaje">Pasa el cursor o haz clic en un elemento.</span>
+      <span id="teclas">Teclas: 0</span>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card" data-info="Ventas del mes: $164,800 MXN.">
+        <span>Ventas</span>
+        <strong>$164,800</strong>
+      </div>
+      <div class="kpi-card" data-info="Inventario total: 540 prendas en tienda.">
+        <span>Inventario</span>
+        <strong>540 uds.</strong>
+      </div>
+      <div class="kpi-card" data-info="Rendimiento del equipo: 92.5% de meta.">
+        <span>Empleados</span>
+        <strong>92.5%</strong>
+      </div>
+    </section>
+
+    <aside id="detalle" class="detalle" style="display: none;">
+      <span id="texto-detalle"></span>
+      <button type="button" id="cerrar">X</button>
+    </aside>
+
+    <div class="panels-grid">
+      <section class="panel bloque" data-cat="ventas">
+        <div class="panel-head">
+          <h2>Ventas</h2>
+          <button type="button" class="btn-toggle" data-target="#t-ventas">Ver / Ocultar</button>
+        </div>
+        <table id="t-ventas">
+          <tr class="item" data-info="Venta #101: Chamarra mezclilla — $1,290">
+            <td>#101</td>
+            <td>Chamarra mezclilla</td>
+            <td>$1,290</td>
+          </tr>
+          <tr class="item" data-info="Venta #102: Vestido midi — $980">
+            <td>#102</td>
+            <td>Vestido midi</td>
+            <td>$980</td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="panel bloque" data-cat="inventario">
+        <div class="panel-head">
+          <h2>Inventario</h2>
+          <button type="button" class="btn-toggle" data-target="#t-inv">Ver / Ocultar</button>
+        </div>
+        <table id="t-inv">
+          <tr class="item" data-info="Sudadera talla M: 45 piezas disponibles.">
+            <td>Sudadera (M)</td>
+            <td>45 uds.</td>
+          </tr>
+          <tr class="item" data-info="Pantalón cargo talla CH: 8 piezas (stock bajo).">
+            <td>Pantalón cargo (CH)</td>
+            <td>8 uds.</td>
+          </tr>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel bloque" data-cat="empleados">
+      <div class="panel-head">
+        <h2>Empleados</h2>
+        <button type="button" class="btn-toggle" data-target="#lista-emp">Ver / Ocultar</button>
+      </div>
+      <div id="lista-emp">
+        <div class="item emp" data-info="Valeria Cruz (Asesora): 96% de meta.">
+          <span>Valeria Cruz — Asesora</span>
+          <strong>96%</strong>
+        </div>
+        <div class="item emp" data-info="Luis Navarro (Bodega): 89% de meta.">
+          <span>Luis Navarro — Bodega</span>
+          <strong>89%</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f3f7;
+  color: #222;
+}
+
+.topbar {
+  background: #2b1d2e;
+  color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+#buscador {
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  border: none;
+}
+
+.btn-vista, .btn-toggle, #cerrar {
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #47324b;
+  color: #fff;
+}
+
+.btn-vista.active {
+  background: #c05c7e;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 1.2rem auto;
+  padding: 0 1rem;
+}
+
+.status-bar {
+  background: #fff;
+  padding: 0.7rem 1rem;
+  border-left: 4px solid #c05c7e;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kpi-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kpi-card.activa {
+  outline: 2px solid #c05c7e;
+  transform: translateY(-2px);
+}
+
+.detalle {
+  background: #fbeaf0;
+  border: 1px solid #c05c7e;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid #eceaf0;
+}
+
+.item {
+  cursor: pointer;
+}
+
+.item.resaltada {
+  background: #fbeaf0;
+}
+
+.emp {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eceaf0;
+}
+
+@media (max-width: 768px) {
+  .kpi-grid, .panels-grid {
+    grid-template-columns: 1fr;
+  }
+}
